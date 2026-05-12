@@ -56,86 +56,88 @@ class ResetPassView extends StatelessWidget {
 
                 return Form(
                   key: cubit.formKey,
-                  child: Column(
-                    children: [
-                      SizedBox(height: 150.h),
-
-                      CustomSvg(path: Assets.resetpPassword),
-
-                      SizedBox(height: 20.h),
-
-                      Text(
-                        "كلمة المرور الجديدة 🔒",
-                        style: GoogleFonts.ibmPlexSansArabic(
-                          fontSize: 30.sp,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-
-                      SizedBox(height: 15.h),
-
-                      Text(
-                        "قم بإنشاء كلمة مرور قوية لتأمين حسابك",
-                        style: GoogleFonts.ibmPlexSansArabic(
-                          fontSize: 18.sp,
-                          color: AppColors.primaryDark.withOpacity(0.6),
-                        ),
-                      ),
-
-                      SizedBox(height: 40.h),
-                      CustomTextField(
-                        label: "كلمة المرور الجديدة",
-                        hintText: "••••••",
-                        controller: cubit.passwordController,
-                        obscureText: cubit.isPasswordVisible,
-                        validator: AppValidator.passwordValidator,
-                        icon: IconButton(
-                          icon: Icon(
-                            cubit.isPasswordVisible
-                                ? Icons.visibility_off
-                                : Icons.visibility,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        SizedBox(height: 150.h),
+                    
+                        CustomSvg(path: Assets.resetpPassword),
+                    
+                        SizedBox(height: 20.h),
+                    
+                        Text(
+                          "كلمة المرور الجديدة 🔒",
+                          style: GoogleFonts.ibmPlexSansArabic(
+                            fontSize: 30.sp,
+                            fontWeight: FontWeight.w400,
                           ),
-                          onPressed: cubit.changePassVisibility,
                         ),
-                        prefix: const Icon(Icons.lock_outline),
-                      ),
-                      CustomTextField(
-                        label: "تأكيد كلمة المرور",
-                        hintText: "••••••",
-                        controller: cubit.confirmController,
-                        obscureText: cubit.isConfirmPasswordVisible,
-                        validator: (value) {
-                          return AppValidator
-                              .confirmPasswordValidator(
-                            value,
-                            cubit.passwordController.text,
-                          );
-                        },
-                        icon: IconButton(
-                          icon: Icon(
-                            cubit.isConfirmPasswordVisible
-                                ? Icons.visibility_off
-                                : Icons.visibility,
+                    
+                        SizedBox(height: 15.h),
+                    
+                        Text(
+                          "قم بإنشاء كلمة مرور قوية لتأمين حسابك",
+                          style: GoogleFonts.ibmPlexSansArabic(
+                            fontSize: 18.sp,
+                            color: AppColors.primaryDark.withOpacity(0.6),
                           ),
-                          onPressed: cubit.changeConfirmPassVisibility,
                         ),
-                        prefix: const Icon(Icons.lock_outline),
-                      ),
-
-                      SizedBox(height: 30.h),
-
-                      state is ResetPassLoading
-                          ? const CircularProgressIndicator()
-                          : CustomButton(
-                              text: "تغيير كلمة المرور",
-                              textColor: AppColors.primaryDark,
-                              onPressed: () {
-                                if (cubit.formKey.currentState!.validate()) {
-                                  cubit.resetPassword();
-                                }
-                              },
+                    
+                        SizedBox(height: 40.h),
+                        CustomTextField(
+                          label: "كلمة المرور الجديدة",
+                          hintText: "••••••",
+                          controller: cubit.passwordController,
+                          obscureText: cubit.isPasswordVisible,
+                          validator: AppValidator.passwordValidator,
+                          icon: IconButton(
+                            icon: Icon(
+                              cubit.isPasswordVisible
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
                             ),
-                    ],
+                            onPressed: cubit.changePassVisibility,
+                          ),
+                          prefix: const Icon(Icons.lock_outline),
+                        ),
+                        CustomTextField(
+                          label: "تأكيد كلمة المرور",
+                          hintText: "••••••",
+                          controller: cubit.confirmController,
+                          obscureText: cubit.isConfirmPasswordVisible,
+                          validator: (value) {
+                            return AppValidator
+                                .confirmPasswordValidator(
+                              value,
+                              cubit.passwordController.text,
+                            );
+                          },
+                          icon: IconButton(
+                            icon: Icon(
+                              cubit.isConfirmPasswordVisible
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                            ),
+                            onPressed: cubit.changeConfirmPassVisibility,
+                          ),
+                          prefix: const Icon(Icons.lock_outline),
+                        ),
+                    
+                        SizedBox(height: 30.h),
+                    
+                        state is ResetPassLoading
+                            ? const CircularProgressIndicator()
+                            : CustomButton(
+                                text: "تغيير كلمة المرور",
+                                textColor: AppColors.primaryDark,
+                                onPressed: () {
+                                  if (cubit.formKey.currentState!.validate()) {
+                                    cubit.resetPassword();
+                                  }
+                                },
+                              ),
+                      ],
+                    ),
                   ),
                 );
               },

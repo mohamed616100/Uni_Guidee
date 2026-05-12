@@ -34,11 +34,10 @@ class LoginView extends StatelessWidget {
           body: BlocConsumer<LoginCubit, LoginState>(
             listener: (context, state) {
               if (state is LoginSuccess) {
-
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     backgroundColor: AppColors.primaryDark,
-                    duration: const Duration(milliseconds:1500),
+                    duration: const Duration(milliseconds:300),
                     content: Text(
                       state.message,
                       style: const TextStyle(

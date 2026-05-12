@@ -13,13 +13,11 @@ import '../../../../core/functions/custom_snack_bar.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
-import '../../../setup_profile/views/setupPprofile_view.dart';
 import '../data/repo/register_repo.dart';
 import '../manager/register_cubit.dart';
 import '../manager/register_state.dart';
 class RegisterView extends StatelessWidget {
   const RegisterView({super.key});
-
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -38,13 +36,10 @@ class RegisterView extends StatelessWidget {
 
               Future.delayed(const Duration(milliseconds: 300), () {
                 if (!context.mounted)return;
-                customPush(context, const LoginView());
+                customPushReplacement(context, const LoginView());
               });
-
               context.read<RegisterCubit>().clear();
-
             }
-
             if (state is RegisterError) {
               customSnackBar(
                 context: context,

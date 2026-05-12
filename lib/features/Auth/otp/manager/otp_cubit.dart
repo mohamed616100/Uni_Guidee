@@ -76,6 +76,11 @@ class OtpCubit extends Cubit<OtpState> {
               key: ApiKeys.token,
               value: model.data.accessToken,
             );
+
+            await CacheHelper().setData(
+              key: ApiKeys.refreshToken,
+              value: model.data.refreshToken,
+            );
           },
     );
   }
