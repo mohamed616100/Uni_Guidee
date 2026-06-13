@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/functions/custom_navigation.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../ai_chat/views/fahim_welcome_view.dart';
 
 class AiAssistantCard extends StatelessWidget {
   const AiAssistantCard({super.key});
@@ -50,7 +52,6 @@ class AiAssistantCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
 
-                /// Badge
                 Align(
                   alignment: Alignment.centerRight,
                   child: Container(
@@ -97,47 +98,52 @@ class AiAssistantCard extends StatelessWidget {
                 ),
 
                 SizedBox(height: 14.h),
-                Container(
-                  width: 150.w,
-                  height: 40.h,
-                  decoration: BoxDecoration(
-                    color: const Color(0xffAFEC70),
-                    borderRadius: BorderRadius.circular(12.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xffAFEC70).withOpacity(0.20),
-                        offset: const Offset(0, 4),
-                        blurRadius: 6,
-                        spreadRadius: -4,
-                      ),
-                      BoxShadow(
-                        color: const Color(0xffAFEC70).withOpacity(0.20),
-                        offset: const Offset(0, 10),
-                        blurRadius: 15,
-                        spreadRadius: -3,
-                      ),
-                    ],
-                  ),
-
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    textDirection: TextDirection.rtl,
-                    children: [
-                      Text(
-                        "دردش مع فهيم",
-                        style: GoogleFonts.ibmPlexSansArabic(
-                          color: AppColors.primaryDark,
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w700,
+                InkWell(
+                  onTap: () {
+                    customPush(context, const FahimWelcomeView());
+                  },
+                  child: Container(
+                    width: 150.w,
+                    height: 40.h,
+                    decoration: BoxDecoration(
+                      color: const Color(0xffAFEC70),
+                      borderRadius: BorderRadius.circular(12.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xffAFEC70).withOpacity(0.20),
+                          offset: const Offset(0, 4),
+                          blurRadius: 6,
+                          spreadRadius: -4,
                         ),
-                      ),
-                      SizedBox(width: 6.w),
-                      CustomSvg(
-                        path: Assets.assetsIconsAiGenerationIcon,
-                        width: 18.w,
-                        height: 18.h,
-                      ),
-                    ],
+                        BoxShadow(
+                          color: const Color(0xffAFEC70).withOpacity(0.20),
+                          offset: const Offset(0, 10),
+                          blurRadius: 15,
+                          spreadRadius: -3,
+                        ),
+                      ],
+                    ),
+
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      textDirection: TextDirection.rtl,
+                      children: [
+                        Text(
+                          "دردش مع فهيم",
+                          style: GoogleFonts.ibmPlexSansArabic(
+                            color: AppColors.primaryDark,
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        SizedBox(width: 6.w),
+                        CustomSvg(
+                          path: Assets.assetsIconsAiGenerationIcon,
+                          width: 18.w,
+                          height: 18.h,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],

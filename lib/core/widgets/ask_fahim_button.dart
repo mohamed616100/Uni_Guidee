@@ -1,3 +1,4 @@
+import 'package:bloc_statemanagement/core/functions/custom_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -5,23 +6,23 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/constants/asset_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/custom_svg.dart';
+import '../../features/ai_chat/views/fahim_welcome_view.dart';
 
 class AskFahimButton extends StatelessWidget {
 
   const AskFahimButton({
     super.key,
-    this.onTap,
   });
 
-  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
 
     return GestureDetector(
 
-      onTap: onTap,
-
+      onTap:(){
+        customPush(context, const FahimWelcomeView());
+      },
       child: Container(
 
         width: 139.w,

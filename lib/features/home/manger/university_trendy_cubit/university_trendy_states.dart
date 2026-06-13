@@ -1,4 +1,4 @@
-import '../../data/model/university_trendy_model.dart';
+import '../../../result_ofunvsearch/data/model/un_model.dart';
 
 abstract class UniversityTrendyState {}
 
@@ -11,7 +11,7 @@ class UniversityLoading
 class UniversitySuccess
     extends UniversityTrendyState {
 
-  final List<UniversityTrendyModel>
+  final List<UniversityModel>
   universities;
 
   UniversitySuccess(

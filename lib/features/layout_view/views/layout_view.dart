@@ -1,22 +1,27 @@
 import 'package:bloc_statemanagement/core/theme/app_colors.dart';
+import 'package:bloc_statemanagement/features/Auth/Login/data/model/login_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 import '../manager/nav_cubit.dart';
 class LayoutView extends StatelessWidget {
-  const LayoutView({super.key});
+  final LoginModel? model;
+  const LayoutView({super.key, this.model});
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
+    return MultiBlocProvider(
+  providers: [
+    BlocProvider(
       create: (context) => NavCubit(),
-      child: BlocBuilder<NavCubit,int>(
+),
+  ],
+  child: BlocBuilder<NavCubit,int>(
         builder: (context,state){
           final cubit = NavCubit.get(context);
           return Scaffold(
             backgroundColor: AppColors.onBackground,
-            body: cubit.Screens[state],
+            body: cubit.screens[state],
             bottomNavigationBar: Directionality(
               textDirection: TextDirection.rtl,
               child: BottomNavigationBar(
@@ -43,11 +48,11 @@ class LayoutView extends StatelessWidget {
                     label: "الرئيسية",
                   ),
 
-                  BottomNavigationBarItem(
+                 /* BottomNavigationBarItem(
                     icon: Icon(Icons.feed,size: 24.sp,color: AppColors.onSubTextTab,),
                     activeIcon: Icon(Icons.feed,size: 24.sp,color: AppColors.primaryDark,),
                     label: "اهم الاخبار",
-                  ),
+                  ),*/
 
                   BottomNavigationBarItem(
                     icon: Icon(Icons.bookmark,size: 24.sp,color: AppColors.onSubTextTab,),
@@ -66,6 +71,6 @@ class LayoutView extends StatelessWidget {
           );
         },
       ),
-    );
+);
   }
 }

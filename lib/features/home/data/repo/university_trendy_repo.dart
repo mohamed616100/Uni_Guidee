@@ -1,7 +1,7 @@
 import 'package:bloc_statemanagement/core/api/api_consumer.dart';
 import 'package:bloc_statemanagement/core/errors/exception.dart';
-import 'package:bloc_statemanagement/features/home/data/model/university_trendy_model.dart';
 import 'package:dartz/dartz.dart';
+import '../../../result_ofunvsearch/data/model/un_model.dart';
 
 class UniversityTrendyRepo {
 
@@ -10,7 +10,7 @@ class UniversityTrendyRepo {
   UniversityTrendyRepo(this.api);
 
   Future<Either<String,
-      List<UniversityTrendyModel>>> getUniversities() async {
+      List<UniversityModel>>> getUniversities() async {
 
     try {
 
@@ -23,7 +23,7 @@ class UniversityTrendyRepo {
 
       final universities = data
           .map(
-            (e) => UniversityTrendyModel.fromJson(e),
+            (e) => UniversityModel.fromJson(e),
       )
           .toList();
 

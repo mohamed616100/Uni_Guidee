@@ -1,5 +1,5 @@
+import '../../../../../features/result_ofunvsearch/data/model/un_model.dart';
 import '../../../../api/api_consumer.dart';
-import '../model/search_model.dart';
 
 class SearchRepo {
 
@@ -9,16 +9,16 @@ class SearchRepo {
 
 
 
-  Future<List<SearchModel>> search(
+  Future<List<UniversityModel>> search(
       String name,
       ) async {
 
     final response = await api.get(
 
-      "/api/public-search",
+      "/api/universities",
 
       queryParameters: {
-        "name": name,
+        "search": name,
       },
     );
 
@@ -28,7 +28,7 @@ class SearchRepo {
     return data
         .map(
           (e) =>
-          SearchModel.fromJson(e),
+          UniversityModel.fromJson(e),
     )
         .toList();
   }

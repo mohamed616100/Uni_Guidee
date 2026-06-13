@@ -14,6 +14,8 @@ import '../../../../core/functions/custom_snack_bar.dart';
 import '../../../../core/helper/cache/cache_helper.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../../main.dart';
+import '../../../home/manger/user_cubit/user_cubit.dart';
 import '../../../layout_view/views/layout_view.dart';
 import '../../../setup_profile/views/setupPprofile_view.dart';
 import '../../forget_pass/views/forget_pass_view.dart';
@@ -34,34 +36,43 @@ class LoginView extends StatelessWidget {
           body: BlocConsumer<LoginCubit, LoginState>(
             listener: (context, state) {
               if (state is LoginSuccess) {
+
+                BlocProvider.of<UserCubit>(
+                  navigatorKey.currentContext!,
+                ).getUser();
+
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     backgroundColor: AppColors.primaryDark,
                     duration: const Duration(milliseconds:300),
-                    content: Text(
-                      state.message,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14,
-                      ),
-                    )
-                  ));
+                    content: Text(state.model.message),
+                  ),
+                );
+
                 Future.delayed(const Duration(milliseconds: 300), () {
+
                   if (!context.mounted) return;
 
-                  final userId = CacheHelper().getData(key: ApiKeys.userId);
+                  final userId =
+                  CacheHelper().getData(key: ApiKeys.userId);
 
                   final isProfileCompleted =
-                      CacheHelper().getData(key: "profile_completed_$userId") ?? false;
+                      CacheHelper().getData(
+                        key: "profile_completed_$userId",
+                      ) ?? false;
 
                   if (isProfileCompleted) {
-                    customPushReplacement(context, const LayoutView());
+                    customPushReplacement(
+                      context,
+                      LayoutView(model: state.model),
+                    );
                   } else {
-                    customPushReplacement(context, const SetupProfileView());
+                    customPushReplacement(
+                      context,
+                      const SetupProfileView(),
+                    );
                   }
                 });
-                context.read<LoginCubit>().clean();
               }
               if(state is LoginError) {
                 customSnackBar(

@@ -1,9 +1,13 @@
+import 'package:bloc_statemanagement/core/functions/custom_navigation.dart';
+import 'package:bloc_statemanagement/features/notification/views/notifications_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../notification/manager/notification_cubit.dart';
+import '../../../notification/manager/notification_states.dart';
 import '../../manger/user_cubit/user_cubit.dart';
 import '../../manger/user_cubit/user_states.dart';
 class HeaderWidget extends StatelessWidget {
@@ -175,37 +179,96 @@ class HeaderWidget extends StatelessWidget {
             ),
           ],
         ),
-        Container(
-          width: 50.w,
-          height: 50.w,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: Color(0xffF3F4F6)),
-          ),
-          child: Stack(
-            children: [
-              Center(
-                child: Icon(
-                  Icons.notifications_none,
-                  color: AppColors.primaryDark,
-                  size: 26.sp,
-                ),
-              ),
-              Positioned(
-                right: 10.w,
-                top: 10.h,
-                child: Container(
-                  width: 10.w,
-                  height: 10.h,
-                  decoration: const BoxDecoration(
-                    color: Colors.red,
-                    shape: BoxShape.circle,
+        BlocBuilder<
+            NotificationCubit,
+            NotificationState>(
+
+          builder: (context, state) {
+
+            final cubit =
+            NotificationCubit.get(context);
+
+            final hasUnread =
+
+            cubit.notifications.any(
+
+                  (e) =>
+
+              e.readStatus == "false" ||
+
+                  e.isRead == 0,
+            );
+
+            return InkWell(
+
+              onTap: () {
+
+                customPush(
+                  context,
+                  const NotificationsView(),
+                );
+              },
+
+              child: Container(
+
+                width: 50.w,
+                height: 50.w,
+
+                decoration: BoxDecoration(
+
+                  shape: BoxShape.circle,
+
+                  border: Border.all(
+                    color:
+                    const Color(0xffF3F4F6),
                   ),
                 ),
+
+                child: Stack(
+
+                  children: [
+
+                    Center(
+
+                      child: Icon(
+
+                        Icons.notifications_none,
+
+                        color:
+                        AppColors.primaryDark,
+
+                        size: 26.sp,
+                      ),
+                    ),
+
+                    if (hasUnread)
+
+                      Positioned(
+
+                        right: 10.w,
+                        top: 10.h,
+
+                        child: Container(
+
+                          width: 10.w,
+                          height: 10.h,
+
+                          decoration:
+                          const BoxDecoration(
+
+                            color: Colors.red,
+
+                            shape:
+                            BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
-            ],
-          ),
-        ),
+            );
+          },
+        )
       ],
     );
   }

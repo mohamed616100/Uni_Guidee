@@ -18,9 +18,7 @@ class TrendingUniversityCardListView extends StatelessWidget {
             left: 25,
           ),
           child: TrendingUniversityCard(
-            title: item.name,
-            image: item.avatarUrl,
-            rate: item.worldRanking,
+            universityModel: item,
           ),
         );
       },itemCount: university.length,scrollDirection: Axis.horizontal,),

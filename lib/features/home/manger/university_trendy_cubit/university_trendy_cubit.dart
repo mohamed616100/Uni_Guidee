@@ -1,7 +1,8 @@
-import 'package:bloc_statemanagement/features/home/data/model/university_trendy_model.dart';
 import 'package:bloc_statemanagement/features/home/data/repo/university_trendy_repo.dart';
 import 'package:bloc_statemanagement/features/home/manger/university_trendy_cubit/university_trendy_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../result_ofunvsearch/data/model/un_model.dart';
 
 
 
@@ -16,7 +17,7 @@ class UniversityTrendyCubit
   static UniversityTrendyCubit get(context) =>
       BlocProvider.of(context);
 
-  List<UniversityTrendyModel> universities = [];
+  List<UniversityModel> universities = [];
 
   Future getUniversities() async {
 

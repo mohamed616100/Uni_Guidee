@@ -73,7 +73,7 @@ class LoginCubit extends Cubit<LoginState> {
           key: ApiKeys.userId,
           value: model.data.user.id,
         );
-        emit(LoginSuccess(model.message));
+        emit(LoginSuccess(model));
       },
     );
   }

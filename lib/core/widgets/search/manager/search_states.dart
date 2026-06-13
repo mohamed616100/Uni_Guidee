@@ -1,4 +1,4 @@
-import '../data/model/search_model.dart';
+import '../../../../features/result_ofunvsearch/data/model/un_model.dart';
 
 abstract class SearchState {}
 
@@ -11,7 +11,7 @@ class SearchLoading
 class SearchSuccess
     extends SearchState {
 
-  final List<SearchModel> results;
+  final List<UniversityModel> results;
 
   SearchSuccess(this.results);
 }
